@@ -1,0 +1,6 @@
+{
+  "name": "WhatsApp Business Automation Platform",
+  "description": "Enterprise-grade Channel Adapter WhatsApp platform. Rule-based, database-driven workflows, dynamic menu builder, structured CRM leads management, and live webhook simulators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

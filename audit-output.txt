@@ -1,0 +1,507 @@
+Using active dev server on port 3000. Triggering audit POST /api/msg91/run-complete-audit...
+
+Response Status Code: 200
+
+Response Body JSON:
+{
+  "status": "success",
+  "timestamp": "2026-06-29T10:55:33.564Z",
+  "recipientVerified": "917396307111",
+  "message": "Successfully programmatically executed all 8 outbound CRM workflows. Check console logs for full raw HTTP fetch parameters.",
+  "auditLedger": [
+    {
+      "workflow": "Spreadsheet Bulk CSV/Excel Import Welcome Notification",
+      "trigger": "Upload leads via spreadsheet uploader",
+      "apiRoute": "POST /api/leads/import",
+      "backendFunction": "LeadsRepository.create() & msg91Provider.sendTemplate()",
+      "msg91Response": {
+        "status": "success",
+        "hasError": false,
+        "data": {
+          "message_uuid": "daccd50704344a80b345fb45037bf186",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "errors": null
+      },
+      "dispatched": true
+    },
+    {
+      "workflow": "Template Campaign Dispatch",
+      "trigger": "Operator dispatches bulk marketing template",
+      "apiRoute": "POST /api/messages/send-template",
+      "backendFunction": "msg91Provider.sendTemplate()",
+      "msg91Response": {
+        "status": "success",
+        "hasError": false,
+        "data": {
+          "message_uuid": "d6b63fa0a7be4aedbd1e98a44336fdc7",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "errors": null
+      },
+      "dispatched": true
+    },
+    {
+      "workflow": "Automated Bot Menu / Catalog Request",
+      "trigger": "Customer replies with keyword 'View Inventory'",
+      "apiRoute": "POST /api/messages/receive",
+      "backendFunction": "processBotResponse() & msg91Provider.sendMessage()",
+      "msg91Response": {
+        "status": "success",
+        "hasError": false,
+        "data": {
+          "message_uuid": "30d8dd3b54994aae95b922e3362a9f5f",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "errors": null
+      },
+      "dispatched": true
+    },
+    {
+      "workflow": "Automated Bot Product Selection",
+      "trigger": "Customer selects product 'Corner Plot Block A'",
+      "apiRoute": "POST /api/messages/receive",
+      "backendFunction": "processBotResponse() & msg91Provider.sendMessage()",
+      "msg91Response": {
+        "status": "success",
+        "hasError": false,
+        "data": {
+          "message_uuid": "8c4b95ee77214f3a817941b561f3ebe4",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "errors": null
+      },
+      "dispatched": true
+    },
+    {
+      "workflow": "Automated Bot Purchase Flow (Checkout)",
+      "trigger": "Customer executes complete purchase wizard sequence (Purchase -> 1 -> Confirm)",
+      "apiRoute": "POST /api/messages/receive (Sequential)",
+      "backendFunction": "processBotResponse() state transitions & msg91Provider.sendMessage()",
+      "msg91Responses": [
+        {
+          "status": "success",
+          "hasError": false,
+          "data": {
+            "message_uuid": "38ffcb0977694ccea8823880d3f27934",
+            "message": "Your request is in process, please check delivery report for status"
+          },
+          "errors": null
+        },
+        {
+          "status": "success",
+          "hasError": false,
+          "data": {
+            "message_uuid": "2f90faee929f4838a045568198a1b1ca",
+            "message": "Your request is in process, please check delivery report for status"
+          },
+          "errors": null
+        },
+        {
+          "status": "success",
+          "hasError": false,
+          "data": {
+            "message_uuid": "8d990d513eff4fff98cce2c61eb43b14",
+            "message": "Your request is in process, please check delivery report for status"
+          },
+          "errors": null
+        }
+      ],
+      "dispatched": true
+    },
+    {
+      "workflow": "Automated Bot Callback Request",
+      "trigger": "Customer requests a callback regarding product catalog",
+      "apiRoute": "POST /api/messages/receive",
+      "backendFunction": "processBotResponse() & msg91Provider.sendMessage()",
+      "msg91Response": {
+        "status": "success",
+        "hasError": false,
+        "data": {
+          "message_uuid": "2ec8f644ed9146ac91670b459f27fc01",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "errors": null
+      },
+      "dispatched": true
+    },
+    {
+      "workflow": "Automated Bot Site Visit Scheduling",
+      "trigger": "Customer requests site visit",
+      "apiRoute": "POST /api/messages/receive",
+      "backendFunction": "processBotResponse() & msg91Provider.sendMessage()",
+      "msg91Response": {
+        "status": "success",
+        "hasError": false,
+        "data": {
+          "message_uuid": "8146fce73fc547c8b67e16bd0de84f5a",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "errors": null
+      },
+      "dispatched": true
+    },
+    {
+      "workflow": "Manual Operator Reply",
+      "trigger": "Operator types message and clicks Send in CRM panel",
+      "apiRoute": "POST /api/messages/send",
+      "backendFunction": "msg91Provider.sendMessage()",
+      "msg91Response": {
+        "status": "success",
+        "hasError": false,
+        "data": {
+          "message_uuid": "914cf1f13552401b8266ee33152f9842",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "errors": null
+      },
+      "dispatched": true
+    }
+  ],
+  "databaseState": {
+    "leads": [
+      {
+        "id": "ld-excel-4v9l1792",
+        "name": "Audit Test CSV Lead",
+        "phone": "917396307111",
+        "email": "csvtest@apex.com",
+        "status": "visit_requested",
+        "assigned_agent": "Admin",
+        "last_interaction": "2026-06-29T10:55:33.066Z",
+        "notes": "Uploaded via Bulk XLSX Customer Spreadsheet Ledger.",
+        "created_at": "2026-06-29T10:55:29.296Z"
+      },
+      {
+        "id": "ld-excel-0xdbkgzi",
+        "name": "Harshini",
+        "phone": "+917382068097",
+        "email": "test@outlook.com",
+        "status": "new",
+        "assigned_agent": null,
+        "last_interaction": "2026-06-29T10:21:48.487Z",
+        "notes": "Uploaded via Bulk XLSX Customer Spreadsheet Ledger.",
+        "created_at": "2026-06-29T10:21:48.487Z"
+      },
+      {
+        "id": "ld-1",
+        "name": "Jane Miller",
+        "phone": "+919876543210",
+        "email": "jane.miller@gmail.com",
+        "status": "visit_requested",
+        "assigned_agent": "Admin",
+        "last_interaction": "2026-06-29T10:21:17.147Z",
+        "notes": "Completed digital menu survey and submitted a request for a physical Site Visit on Friday. Highly interested in premium corner plots in Sector-3.",
+        "created_at": "2026-06-29T10:21:17.147Z"
+      },
+      {
+        "id": "ld-2",
+        "name": "Vikram Singh",
+        "phone": "+919812345670",
+        "email": "v.singh@gmail.com",
+        "status": "callback_requested",
+        "assigned_agent": "Admin",
+        "last_interaction": "2026-06-29T10:21:17.147Z",
+        "notes": "Exceeded dynamic BOT limits after asking detailed questions about legal search reports. Automated webhook created Callback status.",
+        "created_at": "2026-06-29T10:21:17.147Z"
+      },
+      {
+        "id": "ld-3",
+        "name": "Richard Green",
+        "phone": "+919123456789",
+        "email": "r.green@yahoo.com",
+        "status": "new",
+        "assigned_agent": "Admin",
+        "last_interaction": "2026-06-29T10:21:17.147Z",
+        "notes": "Excel imported lead. System initiated dynamic welcome prompt, customer replied once asking about general location coordinates.",
+        "created_at": "2026-06-29T10:21:17.147Z"
+      }
+    ],
+    "conversations": [
+      {
+        "id": "con-excel-8k1wwm7t",
+        "lead_id": "ld-excel-4v9l1792",
+        "lead_name": "Audit Test CSV Lead",
+        "lead_phone": "917396307111",
+        "current_menu_node_id": null,
+        "is_escalated": false,
+        "provider": "msg91",
+        "unread_count": 0,
+        "last_message_at": "2026-06-29T10:55:33.066Z",
+        "delivery_request_id": {
+          "message_uuid": "daccd50704344a80b345fb45037bf186",
+          "message": "Your request is in process, please check delivery report for status"
+        },
+        "session_open": true,
+        "session_expiry": "2026-06-30T10:55:30.662Z",
+        "conversation_state": "IDLE",
+        "current_product_id": null,
+        "current_quantity": null
+      },
+      {
+        "id": "con-excel-d072w13k",
+        "lead_id": "ld-excel-0xdbkgzi",
+        "lead_name": "Harshini",
+        "lead_phone": "+917382068097",
+        "current_menu_node_id": null,
+        "is_escalated": false,
+        "provider": "msg91",
+        "unread_count": 0,
+        "last_message_at": "2026-06-29T10:21:48.924Z",
+        "delivery_request_id": {
+          "message_uuid": "51207cd957eb4f9085a3661db39c01e9",
+          "message": "Your request is in process, please check delivery report for status"
+        }
+      },
+      {
+        "id": "con-1",
+        "lead_id": "ld-1",
+        "lead_name": "Jane Miller",
+        "lead_phone": "+919876543210",
+        "current_menu_node_id": null,
+        "is_escalated": true,
+        "provider": "msg91",
+        "unread_count": 0,
+        "last_message_at": "2026-06-29T10:21:17.147Z"
+      },
+      {
+        "id": "con-2",
+        "lead_id": "ld-2",
+        "lead_name": "Vikram Singh",
+        "lead_phone": "+919812345670",
+        "current_menu_node_id": null,
+        "is_escalated": true,
+        "provider": "telegram",
+        "unread_count": 1,
+        "last_message_at": "2026-06-29T10:21:17.147Z"
+      },
+      {
+        "id": "con-3",
+        "lead_id": "ld-3",
+        "lead_name": "Richard Green",
+        "lead_phone": "+919123456789",
+        "current_menu_node_id": null,
+        "is_escalated": false,
+        "provider": "sms",
+        "unread_count": 0,
+        "last_message_at": "2026-06-29T10:21:17.147Z"
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg-1",
+        "conversation_id": "con-1",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Auto-Service",
+        "content": "Welcome to Apex Horizons Landholdings!\n\n1. About Apex Landholdings\n2. Explore Premium Services portfolio\n3. View Current Inventory & Pricing\n4. Browse Common FAQs\n5. Schedule Immediate Site Visit (Escalation)\n6. Request Voice Callback (Escalation)\n7. Talk to Live Representative (Escalation)\n\nPlease respond with the option number you wish to explore.",
+        "timestamp": "2026-06-29T10:21:17.147Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-2",
+        "conversation_id": "con-1",
+        "sender_type": "customer",
+        "sender_name": "Jane Miller",
+        "content": "5",
+        "timestamp": "2026-06-29T10:21:17.147Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-3",
+        "conversation_id": "con-1",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Auto-Service",
+        "content": "Connecting with our Site Coordinator scheduling terminal...\n\nPlease enter your desired Site Visit Date & Time (e.g., Friday 3:00 PM) to confirm.",
+        "timestamp": "2026-06-29T10:21:17.147Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-4",
+        "conversation_id": "con-1",
+        "sender_type": "customer",
+        "sender_name": "Jane Miller",
+        "content": "Friday 3:00 PM",
+        "timestamp": "2026-06-29T10:21:17.147Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-5",
+        "conversation_id": "con-1",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Auto-Service",
+        "content": "Your Site Visit schedule has been successfully filed in our PostgreSQL CRM.\n\nStatus transition active: Visit Requested 🟢\nAssigning lead manager. A representative is joining the thread to wrap documentation.",
+        "timestamp": "2026-06-29T10:21:17.147Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-6",
+        "conversation_id": "con-1",
+        "sender_type": "agent",
+        "sender_name": "Admin",
+        "content": "Hello Jane, I'm an Admin. I've received your request for Sector-3 site visit this Friday at 3:00 PM. I am setting it up with our on-site team, and I will SMS you the digital pass. Do you need a cab pickup?",
+        "timestamp": "2026-06-29T10:21:17.147Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-excel-5b2cs9n3",
+        "conversation_id": "con-excel-d072w13k",
+        "sender_type": "system_bot",
+        "sender_name": "Welcome Gateway",
+        "content": "[Template Message] ID: crm_test | Variables: [Harshini]",
+        "timestamp": "2026-06-29T10:21:48.487Z",
+        "metadata_payload": {
+          "template_id": "crm_test",
+          "variables": [
+            "Harshini"
+          ],
+          "msg91Response": {
+            "status": "success",
+            "hasError": false,
+            "data": {
+              "message_uuid": "51207cd957eb4f9085a3661db39c01e9",
+              "message": "Your request is in process, please check delivery report for status"
+            },
+            "errors": null
+          }
+        }
+      },
+      {
+        "id": "msg-excel-zcow3w9i",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Welcome Gateway",
+        "content": "[Template Message] ID: crm_test | Variables: [Audit Test CSV Lead]",
+        "timestamp": "2026-06-29T10:55:29.296Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-ljj7cgyr",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Engine Bot",
+        "content": "*📦 Real-Estate & Plot Inventory Catalog*:\n\nPlease select a product by typing its name from the choices below:\n\n🔹 *Commercial Space No. 12 (1,200 sq.ft.)*\nPrice: ₹155,000 INR\n\n🔹 *Corner Plot, Block A (600 sq.yd.)*\nPrice: ₹85,000 INR\n\n🔹 *Premium Avenue Plot, Block C (455 sq.yd.)*\nPrice: ₹64,000 INR\n\n🔹 *Suburban Plot, Block E (300 sq.yd.)*\nPrice: ₹39,000 INR\n\n_To view, simply reply with the exact or partial product name (e.g., \"Corner Plot Block A\" or \"Suburban Plot Block E\")._",
+        "timestamp": "2026-06-29T10:55:30.675Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-ecacjboh",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Engine Bot",
+        "content": "*🏢 Product Portfolio Details*:\n\n*Name*: Corner Plot, Block A (600 sq.yd.)\n*Price*: $85,000 USD\n*Description*: East-facing double-sided access with a 12m wide sector feeder road. Immediate construction clearance.\n\nPlease click or reply with your chosen action:\n🛒 *Purchase* - Begin purchase workflow\n📞 *Request Callback* - Request callback enquiry\n🏢 *Schedule Visit* - Arrange site inspection\n⬅ *Back* - Return to product catalog",
+        "timestamp": "2026-06-29T10:55:30.896Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-6wgqy93v",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Engine Bot",
+        "content": "🛒 *Purchase Enquiry [Corner Plot, Block A (600 sq.yd.)]*:\n\nPlease enter the *quantity* of units you wish to purchase (e.g., 1, 5, 10):",
+        "timestamp": "2026-06-29T10:55:31.088Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-paws5jls",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Engine Bot",
+        "content": "📋 *Purchase Order Receipt Confirmation*:\n\n🏢 *Product*: Corner Plot, Block A (600 sq.yd.)\n💵 *Unit Price*: ₹85,000 INR\n🔢 *Quantity*: 1\n💰 *Total Price*: *₹85,000 INR*\n\nWould you like to confirm this purchase enquiry?\n✅ *Confirm* - Finalize order ledger\n❌ *Cancel* - Cancel and reset",
+        "timestamp": "2026-06-29T10:55:31.637Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-2kjeze27",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Engine Bot",
+        "content": "🎉 *Sales Order Confirmed! Reference: ord-a94mt31n*\n\nThank you for confirming your transaction with *Apex Landholdings*.\n\n*Product*: Corner Plot, Block A (600 sq.yd.)\n*Quantity*: 1\n*Total Price*: ₹85,000 INR\n\nOur legal contract desk will dial you on 917396307111 to execute physical land register documentation shortly!\n\n*What would you like to do next?*\n1️⃣ *Browse More Products*\n2️⃣ *Main Menu*\n3️⃣ *Request Callback*\n4️⃣ *End Chat*",
+        "timestamp": "2026-06-29T10:55:32.134Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-pagdma3l",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Engine Bot",
+        "content": "📞 *Callback Enquiry Saved*:\n\nYour callback request regarding *Corner Plot, Block A (600 sq.yd.)* has been logged inside our system.\n\nA Sales executive will dial your register phone (917396307111) within 10 minutes.\n\nType *View Inventory* to browse again.",
+        "timestamp": "2026-06-29T10:55:32.741Z",
+        "metadata_payload": {}
+      },
+      {
+        "id": "msg-gwrzsuln",
+        "conversation_id": "con-excel-8k1wwm7t",
+        "sender_type": "system_bot",
+        "sender_name": "Apex Engine Bot",
+        "content": "🏢 *Site Visit Requested*:\n\nWe have queued a visit appraisal booking for *Corner Plot, Block A (600 sq.yd.)*.\n\nOur township site manager will contact you on 917396307111 shortly to schedule a date.\n\nType *View Inventory* to browse again.",
+        "timestamp": "2026-06-29T10:55:33.066Z",
+        "metadata_payload": {}
+      }
+    ],
+    "customer_requests": [
+      {
+        "id": "req-l6zhp0u2",
+        "lead_id": "ld-excel-4v9l1792",
+        "request_type": "site_visit",
+        "status": "pending",
+        "created_at": "2026-06-29T10:55:33.066Z",
+        "lead_name": "Audit Test CSV Lead",
+        "lead_phone": "917396307111"
+      },
+      {
+        "id": "req-bd8zp9iy",
+        "lead_id": "ld-excel-4v9l1792",
+        "request_type": "callback",
+        "status": "pending",
+        "created_at": "2026-06-29T10:55:32.741Z",
+        "lead_name": "Audit Test CSV Lead",
+        "lead_phone": "917396307111"
+      }
+    ],
+    "customer_orders": [
+      {
+        "id": "ord-9sivbz9c",
+        "lead_id": "ld-excel-4v9l1792",
+        "product_id": "prod-1",
+        "product_name": "Corner Plot, Block A (600 sq.yd.)",
+        "quantity": 1,
+        "unit_price": 85000,
+        "total_price": 85000,
+        "status": "visit_requested",
+        "created_at": "2026-06-29T10:55:33.066Z",
+        "lead_name": "Audit Test CSV Lead",
+        "lead_phone": "917396307111",
+        "db_product_name": "Corner Plot, Block A (600 sq.yd.)"
+      },
+      {
+        "id": "ord-0nz9otu0",
+        "lead_id": "ld-excel-4v9l1792",
+        "product_id": "prod-1",
+        "product_name": "Corner Plot, Block A (600 sq.yd.)",
+        "quantity": 1,
+        "unit_price": 85000,
+        "total_price": 85000,
+        "status": "callback_requested",
+        "created_at": "2026-06-29T10:55:32.741Z",
+        "lead_name": "Audit Test CSV Lead",
+        "lead_phone": "917396307111",
+        "db_product_name": "Corner Plot, Block A (600 sq.yd.)"
+      },
+      {
+        "id": "ord-a94mt31n",
+        "lead_id": "ld-excel-4v9l1792",
+        "product_id": "prod-1",
+        "product_name": "Corner Plot, Block A (600 sq.yd.)",
+        "quantity": 1,
+        "unit_price": 85000,
+        "total_price": 85000,
+        "status": "confirmed",
+        "created_at": "2026-06-29T10:55:32.133Z",
+        "lead_name": "Audit Test CSV Lead",
+        "lead_phone": "917396307111",
+        "db_product_name": "Corner Plot, Block A (600 sq.yd.)"
+      }
+    ]
+  }
+}
+
+Audit execution finished.
